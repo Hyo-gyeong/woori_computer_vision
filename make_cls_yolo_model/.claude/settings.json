@@ -1,0 +1,18 @@
+{
+  "outputStyle": "Learning",
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Content -LiteralPath (Join-Path $env:CLAUDE_PROJECT_DIR 'WELCOME.txt') -Encoding UTF8 -Raw"
+          }
+        ]
+      }
+    ]
+  }
+}
