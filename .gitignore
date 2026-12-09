@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# YOLO model weights (auto-downloaded)
+*.pt
+
+# Output images
+*result_image.jpg
+
+# Output text written by scripts
+memo.txt
+
+# Captured / augmented images (keep only source image and labels)
+04_data/captured_images/*
+!04_data/captured_images/flowers.jpg
+!04_data/captured_images/flowers.txt
+!04_data/captured_images/classes.txt
