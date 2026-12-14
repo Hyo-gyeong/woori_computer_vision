@@ -7,7 +7,7 @@ import time
 start_time = "10:30"                                       # 데이터 수집 시작 시각 (HH:MM)
 end_time = "17:40"                                          # 데이터 수집 종료 시각 (HH:MM)
 interval_seconds = 5                                         # 몇 초 간격으로 체크/캡처할지
-interval_days = ["monday", " wednesday", "saturday"]         # 수집할 요일 목록 (공백/대소문자 섞여 있어도 되도록 나중에 정리함)
+interval_days = ["monday", " thursday", "saturday"]         # 수집할 요일 목록 (공백/대소문자 섞여 있어도 되도록 나중에 정리함)
 timezone = "Asia/Seoul"                                      # 고객사 기준 타임존 (현재 코드에서는 실질적으로 미사용 - 아래 note 참고)
 
 save_dir = "04_data/captured_images"                         # 캡처 이미지 저장 폴더 경로
@@ -47,6 +47,7 @@ def set_schedule(start_time: str, end_time: str, interval_seconds: int, interval
         if day not in VALID_DAYS:
             print(f"잘못된 요일: {day}")                        # 오타 등 잘못된 요일명이 섞여 있으면 알려주고 건너뜀
             continue
+        print(f"{day}마다 스케줄이 돌아가도록 세팅되었습니다.")
         allowed_weekdays.add(WEEKDAY_MAP[day])               # 정수 요일값으로 변환해서 저장 (0=월요일 ... 6=일요일)
 
     start = datetime.strptime(start_time, "%H:%M").time()    # "10:30" 문자열을 time 객체로 변환 (시각 비교용)
