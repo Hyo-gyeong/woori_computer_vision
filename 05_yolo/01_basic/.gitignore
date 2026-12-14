@@ -1,0 +1,15 @@
+# 05_yolo/01_basic 전용 제외 목록 (루트 .gitignore 에 더해 적용)
+
+# 얼굴 사진 등 개인정보 · 용량 큰 학습 데이터 → 업로드 금지
+raw/
+dataset/
+dataset_old/
+_excluded/
+*.cache
+
+# 학습 결과물 (runs/ 는 매번 덮어쓰고 용량 큼 — 기록은 NOTES.md · README 표에 있음)
+runs/
+__pycache__/
+
+# 추론 결과 폴더 (save=True 로 생성됨)
+predict*/
