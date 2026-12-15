@@ -26,3 +26,27 @@ runs/
 # 비밀번호 · 인증 정보 파일 (절대 올리지 않음)
 password.txt
 *_password.txt
+
+# 환경변수 파일 (API 키 등)
+.env
+.env.*
+
+# 별도 GitHub 레포로 제출하는 Groq 챗봇 과제 (중첩 저장소)
+261215_7_groq_api/
+
+# api로 가져온 이미지
+images
+images.zip
+
+# 실행 결과 이미지
+fastsam_result.jpg
+sahi
+
+# 실습용 메모
+memo2.txt
+
+# CLIP 텍스트 프롬프트용 모델 (ultralytics 가 자동 다운로드, 약 290MB)
+clip_b32_datacomp.ts
+
+# SAHI 샘플 이미지 (v05a_10 이 내려받음)
+demo_data/
