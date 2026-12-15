@@ -29,9 +29,11 @@ while cap.isOpened():
 
     # 3-2. pixels_distance 추출
     pixel_distance = results.pixels_distance
+    # print(pixel_distance)
 
     # 결과 화면 표시 (waitKey 보다 먼저 — 창이 있어야 클릭·키 입력을 받음)
-    cv2.imshow("DISTANCE", results.plot_im)
+    annotated_frame = results.plot_im
+    cv2.imshow("DISTANCE", annotated_frame)
 
     # q 키 확인은 continue보다 먼저 — 뒤에 두면 객체 미선택 상태에서 q로 종료 불가
     if cv2.waitKey(1) & 0xFF == ord('q'):
