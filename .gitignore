@@ -50,3 +50,6 @@ clip_b32_datacomp.ts
 
 # SAHI 샘플 이미지 (v05a_10 이 내려받음)
 demo_data/
+
+# 이미지 생성 실습 결과 (v08_03 이 실행 위치에 저장)
+tti_result.jpg
