@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모아보다 · 예적금·투자 계산기</title>
+  <meta name="description" content="예금 이자, 적금 이자, 복리 투자 수익, 목표 금액 역산을 한 곳에서 계산합니다.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <script>
+    // 첫 화면이 그려지기 전에 테마를 정해 깜빡임을 막습니다.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('moabogda-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">모아보다</div>
+      <nav class="nav" aria-label="계산기 선택">
+        <a href="#deposit" data-nav="deposit">예금 이자</a>
+        <a href="#savings" data-nav="savings">적금 이자</a>
+        <a href="#invest" data-nav="invest">복리 투자 수익</a>
+        <a href="#goal" data-nav="goal">목표 금액 역산</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="top">
+        <h1 id="page-title">예금 이자 계산기</h1>
+        <button type="button" class="btn btn-outlined" id="theme-toggle">다크 모드</button>
+      </header>
+      <main id="main" tabindex="-1">
+        <p id="page-desc" class="page-desc"></p>
+        <div id="panels"></div>
+        <noscript><p class="page-desc">계산기를 사용하려면 JavaScript를 켜주세요.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

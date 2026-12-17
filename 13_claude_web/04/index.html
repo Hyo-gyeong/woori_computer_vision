@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>건강 계산기 — BMI, 기초대사량, 적정 체중</title>
+  <meta name="description" content="키와 몸무게로 BMI, 기초대사량, 하루 소비 칼로리, 적정 체중을 바로 계산합니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="intro">
+        <h1 data-i18n="title">건강 계산기</h1>
+        <p class="lede" data-i18n="lede">키와 몸무게를 넣으면 BMI, 하루 소비 칼로리, 적정 체중이 바로 나와요.</p>
+      </div>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="언어 / Language">
+          <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <div class="seg" role="group" aria-label="단위 / Units">
+          <button type="button" data-unit="metric" aria-pressed="true">cm · kg</button>
+          <button type="button" data-unit="imperial" aria-pressed="false">ft · lb</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form class="inputs" id="form" novalidate>
+      <h2 class="section-title" data-i18n="inputsHeading">내 정보</h2>
+
+      <fieldset class="field">
+        <legend data-i18n="sex">성별</legend>
+        <div class="choice">
+          <input type="radio" name="sex" id="sexFemale" value="female">
+          <label for="sexFemale" data-i18n="female">여성</label>
+          <input type="radio" name="sex" id="sexMale" value="male">
+          <label for="sexMale" data-i18n="male">남성</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="age" data-i18n="age">나이</label>
+        <div class="unit-input">
+          <input id="age" type="number" inputmode="numeric" min="10" max="100" step="1" autocomplete="off" aria-describedby="errAge">
+          <span class="suffix" data-i18n="ageUnit">세</span>
+        </div>
+        <p class="err" id="errAge" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="heightCm" data-i18n="height">키</label>
+        <div class="unit-input" id="heightMetric">
+          <input id="heightCm" type="number" inputmode="decimal" min="100" max="250" step="0.1" autocomplete="off" aria-describedby="errHeight">
+          <span class="suffix">cm</span>
+        </div>
+        <div class="pair" id="heightImperial" hidden>
+          <div class="unit-input">
+            <input id="heightFt" type="number" inputmode="numeric" min="0" max="8" step="1" autocomplete="off" aria-label="ft" aria-describedby="errHeight">
+            <span class="suffix">ft</span>
+          </div>
+          <div class="unit-input">
+            <input id="heightIn" type="number" inputmode="decimal" min="0" max="11.9" step="0.1" autocomplete="off" aria-label="in" aria-describedby="errHeight">
+            <span class="suffix">in</span>
+          </div>
+        </div>
+        <p class="err" id="errHeight" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="weightVal" data-i18n="weight">몸무게</label>
+        <div class="unit-input">
+          <input id="weightVal" type="number" inputmode="decimal" min="20" max="660" step="0.1" autocomplete="off" aria-describedby="errWeight">
+          <span class="suffix" id="weightUnit">kg</span>
+        </div>
+        <p class="err" id="errWeight" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="activity" data-i18n="activity">활동량</label>
+        <select id="activity"></select>
+      </div>
+    </form>
+
+    <section class="results" aria-labelledby="resultsTitle" aria-live="polite">
+      <h2 class="section-title" id="resultsTitle" data-i18n="resultsHeading">계산 결과</h2>
+
+      <div class="hero" id="hero" data-band="none">
+        <div class="hero-head">
+          <p class="bmi-num" id="bmiNum">—</p>
+          <p class="bmi-class" id="bmiClass" hidden></p>
+        </div>
+        <p class="bmi-text" id="bmiText"></p>
+
+        <div class="ruler" role="img" aria-labelledby="rulerLabel">
+          <span class="sr-only" id="rulerLabel" data-i18n="rulerLabel">BMI 구간 (대한비만학회 기준)</span>
+          <div class="marker" id="marker" hidden>
+            <span class="marker-value" id="markerValue"></span>
+            <span class="marker-pin"></span>
+          </div>
+          <div class="bands">
+            <span class="band" data-band="under"  style="flex: 3.5"></span>
+            <span class="band" data-band="normal" style="flex: 4.5"></span>
+            <span class="band" data-band="pre"    style="flex: 2"></span>
+            <span class="band" data-band="ob1"    style="flex: 5"></span>
+            <span class="band" data-band="ob2"    style="flex: 5"></span>
+            <span class="band" data-band="ob3"    style="flex: 5"></span>
+          </div>
+          <div class="ticks" aria-hidden="true">
+            <span style="left: 14%">18.5</span>
+            <span style="left: 32%">23</span>
+            <span style="left: 40%">25</span>
+            <span style="left: 60%">30</span>
+            <span style="left: 80%">35</span>
+          </div>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div class="stat" id="bmr">
+          <dt data-i18n="bmr">기초대사량</dt>
+          <dd class="stat-val" id="bmrVal">—</dd>
+          <dd class="stat-hint" id="bmrHint"></dd>
+        </div>
+        <div class="stat" id="tdee">
+          <dt data-i18n="tdee">하루 소비 칼로리</dt>
+          <dd class="stat-val" id="tdeeVal">—</dd>
+          <dd class="stat-hint" id="tdeeHint"></dd>
+        </div>
+        <div class="stat" id="ideal">
+          <dt data-i18n="ideal">적정 체중</dt>
+          <dd class="stat-val" id="idealVal">—</dd>
+          <dd class="stat-hint" id="idealHint"></dd>
+        </div>
+        <div class="stat" id="gap">
+          <dt data-i18n="gap">정상 범위까지</dt>
+          <dd class="stat-val" id="gapVal">—</dd>
+          <dd class="stat-hint" id="gapHint"></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="disclaimer">이 계산기는 참고용이에요. 의학적 진단이나 처방을 대신하지 않아요. 임신 중이거나 질환이 있다면 의료진과 상담하세요.</p>
+  </footer>
+
+  <div class="glance" id="glance" data-band="none" aria-hidden="true">
+    <span class="glance-label" data-i18n="glance">BMI</span>
+    <span class="glance-val" id="glanceVal">—</span>
+    <span class="glance-class" id="glanceClass"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

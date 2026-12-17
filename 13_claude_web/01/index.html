@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산기</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  }
+  .calc {
+    width: 320px; padding: 20px; border-radius: 20px;
+    background: #1e293b; box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+  .display {
+    background: #0f172a; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+    text-align: right; min-height: 90px; display: flex; flex-direction: column; justify-content: flex-end;
+    overflow: hidden;
+  }
+  .expr { color: #94a3b8; font-size: 14px; min-height: 20px; word-break: break-all; }
+  .result { color: #f8fafc; font-size: 36px; font-weight: 600; word-break: break-all; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button {
+    height: 56px; border: 0; border-radius: 12px; font-size: 20px; cursor: pointer;
+    background: #334155; color: #f8fafc; transition: transform .05s, filter .15s;
+  }
+  button:hover { filter: brightness(1.2); }
+  button:active { transform: scale(.95); }
+  button.op { background: #f59e0b; color: #1e293b; }
+  button.fn { background: #475569; }
+  button.eq { background: #22c55e; color: #052e16; }
+  button.zero { grid-column: span 2; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="display">
+    <div class="expr" id="expr"></div>
+    <div class="result" id="result">0</div>
+  </div>
+  <div class="keys" id="keys">
+    <button class="fn" data-k="C">C</button>
+    <button class="fn" data-k="back">⌫</button>
+    <button class="fn" data-k="%">%</button>
+    <button class="op" data-k="/">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="op" data-k="*">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button class="op" data-k="-">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button class="op" data-k="+">+</button>
+    <button class="zero" data-k="0">0</button>
+    <button data-k=".">.</button>
+    <button class="eq" data-k="=">=</button>
+  </div>
+</div>
+
+<script>
+  const exprEl = document.getElementById('expr');
+  const resEl = document.getElementById('result');
+  let expr = '';        // 예: "12+3*4"
+  let justEvaluated = false;
+
+  const isOp = c => '+-*/'.includes(c);
+  const pretty = s => s.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+
+  // eval 없이 계산 (곱셈/나눗셈 우선)
+  function calculate(s) {
+    const tokens = s.match(/\d*\.?\d+%?|[+\-*/]/g);
+    if (!tokens) return 0;
+    const nums = [], ops = [];
+    let prev = '+';
+    for (let i = 0; i < tokens.length; i++) {
+      let t = tokens[i];
+      if (isOp(t) && !(t === '-' && (i === 0 || isOp(tokens[i - 1])))) { ops.push(t); prev = t; continue; }
+      let neg = false;
+      if (t === '-') { neg = true; t = tokens[++i]; }
+      let n = t.endsWith('%') ? parseFloat(t) / 100 : parseFloat(t);
+      nums.push(neg ? -n : n);
+    }
+    // 1단계: * /
+    const n2 = [nums[0]], o2 = [];
+    for (let i = 0; i < ops.length; i++) {
+      if (ops[i] === '*') n2[n2.length - 1] *= nums[i + 1];
+      else if (ops[i] === '/') n2[n2.length - 1] /= nums[i + 1];
+      else { o2.push(ops[i]); n2.push(nums[i + 1]); }
+    }
+    // 2단계: + -
+    let r = n2[0];
+    o2.forEach((o, i) => { r = o === '+' ? r + n2[i + 1] : r - n2[i + 1]; });
+    return r;
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '0으로 나눌 수 없음';
+    return String(parseFloat(n.toPrecision(12)));
+  }
+
+  function render() {
+    exprEl.textContent = pretty(expr);
+    if (!expr) { resEl.textContent = '0'; return; }
+    const last = expr[expr.length - 1];
+    if (!justEvaluated) {
+      // 미리보기: 마지막이 연산자면 제외하고 계산
+      const body = isOp(last) ? expr.slice(0, -1) : expr;
+      resEl.textContent = body ? fmt(calculate(body)) : '0';
+    }
+  }
+
+  function press(k) {
+    const last = expr[expr.length - 1];
+    if (k === 'C') { expr = ''; justEvaluated = false; }
+    else if (k === 'back') { expr = expr.slice(0, -1); justEvaluated = false; }
+    else if (k === '=') {
+      if (!expr) return;
+      const body = isOp(last) ? expr.slice(0, -1) : expr;
+      const r = calculate(body);
+      exprEl.textContent = pretty(body) + ' =';
+      resEl.textContent = fmt(r);
+      expr = isFinite(r) ? String(parseFloat(r.toPrecision(12))) : '';
+      justEvaluated = true;
+      return;
+    }
+    else if (isOp(k)) {
+      if (!expr) { if (k === '-') expr = '-'; }
+      else if (isOp(last)) expr = expr.slice(0, -1) + k;
+      else expr += k;
+      justEvaluated = false;
+    }
+    else if (k === '%') {
+      if (/\d$/.test(expr)) expr += '%';
+      justEvaluated = false;
+    }
+    else if (k === '.') {
+      const cur = expr.split(/[+\-*/]/).pop();
+      if (justEvaluated) expr = '';
+      if (!cur.includes('.') || justEvaluated) expr += (/\d$/.test(expr) ? '.' : '0.');
+      justEvaluated = false;
+    }
+    else { // 숫자
+      if (justEvaluated) expr = '';
+      if (last === '%') return;
+      expr += k;
+      justEvaluated = false;
+    }
+    render();
+  }
+
+  document.getElementById('keys').addEventListener('click', e => {
+    const k = e.target.dataset.k;
+    if (k) press(k);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (/^[0-9+\-*/.%]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); press('='); }
+    else if (e.key === 'Backspace') press('back');
+    else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') press('C');
+  });
+</script>
+</body>
+</html>
