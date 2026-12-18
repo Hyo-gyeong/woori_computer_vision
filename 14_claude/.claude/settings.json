@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/tarot.py"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "watch@claude-video": true,
+    "diagram-design@diagram-design": true,
+    "stock-plugin@stock-plugin": true
+  }
+}
