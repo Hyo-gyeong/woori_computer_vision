@@ -1,0 +1,5 @@
+{
+  "name": "stock-plugin",
+  "description": "KRX에서 KOSPI·KOSDAQ 시황을 가져와 터미널과 카카오톡 나와의 채팅으로 요약해 주는 플러그인",
+  "version": "0.1.0"
+}

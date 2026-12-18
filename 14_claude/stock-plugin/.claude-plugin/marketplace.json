@@ -1,0 +1,11 @@
+{
+  "name": "stock-plugin",
+  "owner": { "name": "hyogyeong" },
+  "plugins": [
+    {
+      "name": "stock-plugin",
+      "source": "./",
+      "description": "오늘 증시 요약을 터미널과 카카오톡으로 전달"
+    }
+  ]
+}
