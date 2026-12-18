@@ -56,3 +56,11 @@ tti_result.jpg
 
 # 디자인 참고용 design.md (연습용, 올리지 않음)
 13_claude_web/05/greeting.md
+
+# Claude 실습: 생성물 및 자체 .git 이 있는 별도 저장소 (포인터만 올라가는 것 방지)
+14_claude/onboarding-out/
+14_claude/onboarding-briefer/
+14_claude/prepush-verify-mailer/
+14_claude/review-yojeong/
+14_claude/test/
+14_claude/test-runner-agent/
