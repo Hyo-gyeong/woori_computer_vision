@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCTV 영상 AI 분석 과정</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    /* 한글 eyebrow: 12px 산세리프, 대문자·자간 없음 */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">단계도 · 코드 설명</p>
+    <h1>CCTV 영상을 AI가 실시간으로 분석하는 과정</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="yolo-steps-title yolo-steps-desc">
+        <title id="yolo-steps-title">CCTV 영상 AI 분석 과정</title>
+        <desc id="yolo-steps-desc">CCTV 주소를 받아 영상을 열고, AI가 장면마다 차와 사람을 찾아 박스로 표시한 뒤, q 키로 끝내는 다섯 단계.</desc>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- 레일: 5구간, 4단계가 강조 -->
+        <g aria-hidden="true">
+          <rect x="80" y="240" width="224" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="address" data-index="1"/>
+          <rect x="304" y="240" width="224" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="connect" data-index="2"/>
+          <rect x="528" y="240" width="224" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="model" data-index="3"/>
+          <rect x="752" y="240" width="224" height="48" fill="rgba(191,69,32,0.08)" data-role="rail" data-step="analyze" data-index="4" data-focal="true"/>
+          <rect x="976" y="240" width="224" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="finish" data-index="5"/>
+          <line x1="752" y1="240" x2="976" y2="240" stroke="#bf4520" stroke-width="1"/>
+          <line x1="752" y1="288" x2="976" y2="288" stroke="#bf4520" stroke-width="1"/>
+        </g>
+
+        <!-- 번호 + 가이드선 -->
+        <g stroke="rgba(191,192,192,0.9)" stroke-width="1" aria-hidden="true">
+          <line x1="192" y1="184" x2="192" y2="220"/>
+          <line x1="416" y1="184" x2="416" y2="220"/>
+          <line x1="640" y1="184" x2="640" y2="220"/>
+          <line x1="864" y1="184" x2="864" y2="220" stroke="#bf4520"/>
+          <line x1="1088" y1="184" x2="1088" y2="220"/>
+        </g>
+        <g font-family="'Geist Mono', monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
+          <text x="192" y="164" fill="#4f5d75" data-role="number" data-step="address">01</text>
+          <text x="416" y="164" fill="#4f5d75" data-role="number" data-step="connect">02</text>
+          <text x="640" y="164" fill="#4f5d75" data-role="number" data-step="model">03</text>
+          <text x="864" y="164" fill="#bf4520" data-role="number" data-step="analyze">04</text>
+          <text x="1088" y="164" fill="#4f5d75" data-role="number" data-step="finish">05</text>
+        </g>
+
+        <!-- 메달리온 -->
+        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
+          <circle cx="192" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="address"/>
+          <circle cx="416" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="connect"/>
+          <circle cx="640" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="model"/>
+          <circle cx="864" cy="264" r="36" stroke="none"/>
+          <circle cx="864" cy="264" r="36" fill="rgba(191,69,32,0.08)" stroke="#bf4520" data-role="medallion" data-step="analyze" data-focal="true"/>
+          <circle cx="1088" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="finish"/>
+        </g>
+
+        <!-- 아이콘 (internet, desktop, robot, search, lock) -->
+        <g aria-hidden="true" fill="none" stroke="#2d3142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(180,252)"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></g>
+          <g transform="translate(404,252)"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></g>
+          <g transform="translate(628,252)"><path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/></g>
+          <g transform="translate(852,252)" stroke="#bf4520"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></g>
+          <g transform="translate(1076,252)"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></g>
+        </g>
+
+        <!-- 제목 (한글 12px 이상) -->
+        <g font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#2d3142">
+          <text x="192" y="360">주소 받기</text>
+          <text x="416" y="360">영상 연결</text>
+          <text x="640" y="360">AI 준비</text>
+          <text x="864" y="360" fill="#bf4520">장면마다 분석</text>
+          <text x="1088" y="360">끝내기</text>
+        </g>
+
+        <!-- 설명 (두 줄 이하) -->
+        <g font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#4f5d75">
+          <text x="192" y="388">100번 CCTV의 영상</text>
+          <text x="192" y="408">주소를 가져와요</text>
+          <text x="416" y="388">그 주소로 들어가</text>
+          <text x="416" y="408">실시간 영상을 열어요</text>
+          <text x="640" y="388">사물을 알아보는</text>
+          <text x="640" y="408">AI(YOLO)를 불러와요</text>
+          <text x="864" y="388">장면마다 차·사람을 찾아</text>
+          <text x="864" y="408">박스로 화면에 띄워요</text>
+          <text x="1088" y="388">q 키를 누르거나 영상이</text>
+          <text x="1088" y="408">끊기면 정리하고 닫아요</text>
+        </g>
+
+        <!-- 범례 -->
+        <line x1="80" y1="600" x2="1200" y2="600" stroke="rgba(191,192,192,0.9)" stroke-width="1"/>
+        <g aria-hidden="true" stroke-width="1" fill="#f5f5f5">
+          <circle cx="92" cy="632" r="8" stroke="#2d3142"/>
+          <circle cx="252" cy="632" r="8" stroke="#bf4520" fill="rgba(191,69,32,0.08)"/>
+        </g>
+        <g font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="500" fill="#4f5d75">
+          <text x="108" y="636">단계</text>
+          <text x="268" y="636">핵심 단계 (반복해서 실행)</text>
+          <text x="1200" y="636" text-anchor="end" font-style="italic">4단계는 영상이 끝날 때까지 장면마다 되풀이돼요.</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
